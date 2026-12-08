@@ -1,0 +1,4 @@
+name: stragglers
+seed: 13
+faults:
+  - {kind: straggler_sleep, p: 0.15, max_attempt: 1, params: {seconds: 25}}

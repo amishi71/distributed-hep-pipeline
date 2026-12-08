@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "distributed-hep-pipeline"
+version = "0.1.0"
+description = "Fault-tolerant batch analysis pipeline with fault injection (local / Slurm / HTCondor adapters)"
+requires-python = ">=3.10"
+dependencies = ["numpy", "pyyaml"]
+
+[project.optional-dependencies]
+plots = ["matplotlib"]
+root = ["uproot"]          # scaffold, untested
+
+[project.scripts]
+dhp = "dhp.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["dhp*"]
+
+[tool.setuptools.package-data]
+"dhp.faults" = ["scenarios/*.yaml"]

@@ -1,0 +1,5 @@
+name: crashes
+seed: 11
+faults:
+  - {kind: kill_midrun, p: 0.20, max_attempt: 2}
+  - {kind: exit_transient, p: 0.10, max_attempt: 2}

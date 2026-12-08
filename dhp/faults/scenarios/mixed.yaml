@@ -1,0 +1,12 @@
+name: mixed
+seed: 14
+faults:
+  - {kind: kill_midrun, p: 0.08, max_attempt: 2}
+  - {kind: exit_transient, p: 0.05, max_attempt: 2}
+  - {kind: drop_events_exit0, p: 0.06, max_attempt: 2}
+  - {kind: nan_fill, p: 0.05, max_attempt: 2}
+  - {kind: truncate_output, p: 0.04, max_attempt: 2}
+  - {kind: flip_bytes, p: 0.04, max_attempt: 2}
+  - {kind: sidecar_lies, p: 0.04, max_attempt: 2}
+  - {kind: straggler_sleep, p: 0.08, max_attempt: 1, params: {seconds: 20}}
+  - {kind: late_writer, p: 0.15, params: {delay_s: 1.5}}

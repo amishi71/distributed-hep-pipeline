@@ -1,0 +1,25 @@
+# Fast profile for unit/integration/chaos tests. Small chunks, short jobs.
+name: ci
+seed: 1
+data:
+  events_per_chunk: 2500
+  replicas: 1
+  max_chunks: 16       # first 40k source rows -> 16 chunks
+cost:
+  cpu_iters: 20
+  sleep_s: 0.3
+exec:
+  slots: 4
+  max_attempts: 4
+  backoff_base_s: 0.1
+  backoff_max_s: 1.0
+  attempt_timeout_s: 60
+straggler:
+  min_abs_s: 1.5
+  min_completed: 3
+  singleton_timeout_s: 3.0
+canary:
+  fraction: 0.15
+train:
+  n_per_chunk: 800
+  iters: 100

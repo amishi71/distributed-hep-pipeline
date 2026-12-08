@@ -1,0 +1,379 @@
+{
+ "label": "late_writer",
+ "scenario": "late_writer",
+ "rc": 0,
+ "coverage": 1.0,
+ "hist_digest": "sha256:09d85b00d3485534209f9ad1e6c43c208114ba1eb24d48541fc29556872ba150",
+ "run": {
+  "makespan_s": 8.507,
+  "stage_seconds": {
+   "skim": 3.412,
+   "train": 0.262,
+   "apply": 3.308
+  },
+  "attempts_launched": 37,
+  "attempts_by_kind": {
+   "primary": 33,
+   "canary": 4
+  },
+  "useful_attempt_seconds": 23.569,
+  "wasted_attempt_seconds": 2.42,
+  "failures_by_reason": {},
+  "validation_failures_by_layer": {},
+  "speculative_launched": 0,
+  "speculative_wins": 0,
+  "retries_scheduled": 0,
+  "cancelled": 0,
+  "quarantined": {},
+  "canary": {
+   "canary_ok": 4
+  },
+  "resumes": 0
+ },
+ "gate": {
+  "min_coverage": 1.0,
+  "allow_partial": false,
+  "passed": true
+ },
+ "tasks_committed": 33,
+ "tasks_digest_mismatch": [],
+ "equals_baseline": true,
+ "partial_matches_expected": true,
+ "skim_partial_matches_baseline": true,
+ "attempt_files_modified_after_finish": 25,
+ "fault_rows": [
+  {
+   "task": "apply_c0000",
+   "attempt": 1,
+   "kind": "late_writer",
+   "corrupts_output": false,
+   "expected_layer": null,
+   "outcome": "benign",
+   "layer": null,
+   "co_occurring": false
+  },
+  {
+   "task": "apply_c0001",
+   "attempt": 1,
+   "kind": "late_writer",
+   "corrupts_output": false,
+   "expected_layer": null,
+   "outcome": "benign",
+   "layer": null,
+   "co_occurring": false
+  },
+  {
+   "task": "apply_c0002",
+   "attempt": 1,
+   "kind": "late_writer",
+   "corrupts_output": false,
+   "expected_layer": null,
+   "outcome": "benign",
+   "layer": null,
+   "co_occurring": false
+  },
+  {
+   "task": "apply_c0003",
+   "attempt": 1,
+   "kind": "late_writer",
+   "corrupts_output": false,
+   "expected_layer": null,
+   "outcome": "benign",
+   "layer": null,
+   "co_occurring": false
+  },
+  {
+   "task": "apply_c0004",
+   "attempt": 1,
+   "kind": "late_writer",
+   "corrupts_output": false,
+   "expected_layer": null,
+   "outcome": "benign",
+   "layer": null,
+   "co_occurring": false
+  },
+  {
+   "task": "apply_c0005",
+   "attempt": 1,
+   "kind": "late_writer",
+   "corrupts_output": false,
+   "expected_layer": null,
+   "outcome": "benign",
+   "layer": null,
+   "co_occurring": false
+  },
+  {
+   "task": "apply_c0006",
+   "attempt": 1,
+   "kind": "late_writer",
+   "corrupts_output": false,
+   "expected_layer": null,
+   "outcome": "benign",
+   "layer": null,
+   "co_occurring": false
+  },
+  {
+   "task": "apply_c0007",
+   "attempt": 1,
+   "kind": "late_writer",
+   "corrupts_output": false,
+   "expected_layer": null,
+   "outcome": "benign",
+   "layer": null,
+   "co_occurring": false
+  },
+  {
+   "task": "apply_c0007",
+   "attempt": 2,
+   "kind": "late_writer",
+   "corrupts_output": false,
+   "expected_layer": null,
+   "outcome": "validated_not_committed",
+   "layer": null,
+   "co_occurring": false
+  },
+  {
+   "task": "apply_c0008",
+   "attempt": 1,
+   "kind": "late_writer",
+   "corrupts_output": false,
+   "expected_layer": null,
+   "outcome": "benign",
+   "layer": null,
+   "co_occurring": false
+  },
+  {
+   "task": "apply_c0009",
+   "attempt": 2,
+   "kind": "late_writer",
+   "corrupts_output": false,
+   "expected_layer": null,
+   "outcome": "validated_not_committed",
+   "layer": null,
+   "co_occurring": false
+  },
+  {
+   "task": "apply_c0010",
+   "attempt": 1,
+   "kind": "late_writer",
+   "corrupts_output": false,
+   "expected_layer": null,
+   "outcome": "benign",
+   "layer": null,
+   "co_occurring": false
+  },
+  {
+   "task": "apply_c0011",
+   "attempt": 1,
+   "kind": "late_writer",
+   "corrupts_output": false,
+   "expected_layer": null,
+   "outcome": "benign",
+   "layer": null,
+   "co_occurring": false
+  },
+  {
+   "task": "apply_c0012",
+   "attempt": 1,
+   "kind": "late_writer",
+   "corrupts_output": false,
+   "expected_layer": null,
+   "outcome": "benign",
+   "layer": null,
+   "co_occurring": false
+  },
+  {
+   "task": "apply_c0013",
+   "attempt": 1,
+   "kind": "late_writer",
+   "corrupts_output": false,
+   "expected_layer": null,
+   "outcome": "benign",
+   "layer": null,
+   "co_occurring": false
+  },
+  {
+   "task": "apply_c0015",
+   "attempt": 1,
+   "kind": "late_writer",
+   "corrupts_output": false,
+   "expected_layer": null,
+   "outcome": "benign",
+   "layer": null,
+   "co_occurring": false
+  },
+  {
+   "task": "skim_c0001",
+   "attempt": 1,
+   "kind": "late_writer",
+   "corrupts_output": false,
+   "expected_layer": null,
+   "outcome": "benign",
+   "layer": null,
+   "co_occurring": false
+  },
+  {
+   "task": "skim_c0002",
+   "attempt": 1,
+   "kind": "late_writer",
+   "corrupts_output": false,
+   "expected_layer": null,
+   "outcome": "benign",
+   "layer": null,
+   "co_occurring": false
+  },
+  {
+   "task": "skim_c0002",
+   "attempt": 2,
+   "kind": "late_writer",
+   "corrupts_output": false,
+   "expected_layer": null,
+   "outcome": "validated_not_committed",
+   "layer": null,
+   "co_occurring": false
+  },
+  {
+   "task": "skim_c0003",
+   "attempt": 1,
+   "kind": "late_writer",
+   "corrupts_output": false,
+   "expected_layer": null,
+   "outcome": "benign",
+   "layer": null,
+   "co_occurring": false
+  },
+  {
+   "task": "skim_c0004",
+   "attempt": 1,
+   "kind": "late_writer",
+   "corrupts_output": false,
+   "expected_layer": null,
+   "outcome": "benign",
+   "layer": null,
+   "co_occurring": false
+  },
+  {
+   "task": "skim_c0005",
+   "attempt": 1,
+   "kind": "late_writer",
+   "corrupts_output": false,
+   "expected_layer": null,
+   "outcome": "benign",
+   "layer": null,
+   "co_occurring": false
+  },
+  {
+   "task": "skim_c0005",
+   "attempt": 2,
+   "kind": "late_writer",
+   "corrupts_output": false,
+   "expected_layer": null,
+   "outcome": "validated_not_committed",
+   "layer": null,
+   "co_occurring": false
+  },
+  {
+   "task": "skim_c0006",
+   "attempt": 1,
+   "kind": "late_writer",
+   "corrupts_output": false,
+   "expected_layer": null,
+   "outcome": "benign",
+   "layer": null,
+   "co_occurring": false
+  },
+  {
+   "task": "skim_c0007",
+   "attempt": 1,
+   "kind": "late_writer",
+   "corrupts_output": false,
+   "expected_layer": null,
+   "outcome": "benign",
+   "layer": null,
+   "co_occurring": false
+  },
+  {
+   "task": "skim_c0008",
+   "attempt": 1,
+   "kind": "late_writer",
+   "corrupts_output": false,
+   "expected_layer": null,
+   "outcome": "benign",
+   "layer": null,
+   "co_occurring": false
+  },
+  {
+   "task": "skim_c0009",
+   "attempt": 1,
+   "kind": "late_writer",
+   "corrupts_output": false,
+   "expected_layer": null,
+   "outcome": "benign",
+   "layer": null,
+   "co_occurring": false
+  },
+  {
+   "task": "skim_c0010",
+   "attempt": 1,
+   "kind": "late_writer",
+   "corrupts_output": false,
+   "expected_layer": null,
+   "outcome": "benign",
+   "layer": null,
+   "co_occurring": false
+  },
+  {
+   "task": "skim_c0011",
+   "attempt": 1,
+   "kind": "late_writer",
+   "corrupts_output": false,
+   "expected_layer": null,
+   "outcome": "benign",
+   "layer": null,
+   "co_occurring": false
+  },
+  {
+   "task": "skim_c0012",
+   "attempt": 1,
+   "kind": "late_writer",
+   "corrupts_output": false,
+   "expected_layer": null,
+   "outcome": "benign",
+   "layer": null,
+   "co_occurring": false
+  },
+  {
+   "task": "skim_c0013",
+   "attempt": 1,
+   "kind": "late_writer",
+   "corrupts_output": false,
+   "expected_layer": null,
+   "outcome": "benign",
+   "layer": null,
+   "co_occurring": false
+  },
+  {
+   "task": "skim_c0015",
+   "attempt": 1,
+   "kind": "late_writer",
+   "corrupts_output": false,
+   "expected_layer": null,
+   "outcome": "benign",
+   "layer": null,
+   "co_occurring": false
+  }
+ ],
+ "matrix": {
+  "late_writer": {
+   "injected": 32,
+   "expected_layer": null,
+   "outcomes": {
+    "benign": 28,
+    "validated_not_committed": 4
+   },
+   "caught_by": {},
+   "co_occurring": 0
+  }
+ },
+ "reverify_failures": 0
+}

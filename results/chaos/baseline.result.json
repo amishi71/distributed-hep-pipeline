@@ -1,0 +1,38 @@
+{
+ "label": "baseline",
+ "scenario": null,
+ "rc": 0,
+ "coverage": 1.0,
+ "hist_digest": "sha256:09d85b00d3485534209f9ad1e6c43c208114ba1eb24d48541fc29556872ba150",
+ "run": {
+  "makespan_s": 8.063,
+  "stage_seconds": {
+   "skim": 3.253,
+   "train": 0.265,
+   "apply": 3.085
+  },
+  "attempts_launched": 37,
+  "attempts_by_kind": {
+   "primary": 33,
+   "canary": 4
+  },
+  "useful_attempt_seconds": 22.035,
+  "wasted_attempt_seconds": 2.292,
+  "failures_by_reason": {},
+  "validation_failures_by_layer": {},
+  "speculative_launched": 0,
+  "speculative_wins": 0,
+  "retries_scheduled": 0,
+  "cancelled": 0,
+  "quarantined": {},
+  "canary": {
+   "canary_ok": 4
+  },
+  "resumes": 0
+ },
+ "gate": {
+  "min_coverage": 1.0,
+  "allow_partial": false,
+  "passed": true
+ }
+}

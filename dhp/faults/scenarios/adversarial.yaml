@@ -1,0 +1,8 @@
+# Faults designed to get past cheap checks. value_drift (a 0.2% scale error on pt1 or score) keeps every
+# structural invariant intact (counts, ranges, histogram consistent with the
+# columns) so only re-execution can see it; swap_keys is expected to be caught by provenance.
+name: adversarial
+seed: 17
+faults:
+  - {kind: value_drift, p: 0.15, max_attempt: 1, params: {eps: 0.002}}
+  - {kind: swap_keys, p: 0.10, max_attempt: 1}

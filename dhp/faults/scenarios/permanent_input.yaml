@@ -1,0 +1,6 @@
+# Two chunks have permanently unreadable input. Expected: quarantine, no retry
+# storm, and a correct *partial* result with an accurate coverage report.
+name: permanent_input
+seed: 15
+faults:
+  - {kind: corrupt_input, chunks: [c0003, c0011], permanent: true, stages: [skim]}

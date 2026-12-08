@@ -1,0 +1,6 @@
+# A zombie keeps writing into an attempt's output after the attempt was
+# committed. Committed bytes must not change.
+name: late_writer
+seed: 16
+faults:
+  - {kind: late_writer, p: 0.8, params: {delay_s: 2.0}}

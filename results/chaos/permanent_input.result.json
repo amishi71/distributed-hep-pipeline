@@ -1,0 +1,101 @@
+{
+ "label": "permanent_input",
+ "scenario": "permanent_input",
+ "rc": 2,
+ "coverage": 0.875,
+ "hist_digest": "sha256:103e570d11599a09c3eb5a86cb4c0ed99631dfa945656c0822f73f8ab3cfc2ba",
+ "run": {
+  "makespan_s": 7.539,
+  "stage_seconds": {
+   "skim": 2.951,
+   "train": 0.262,
+   "apply": 2.767
+  },
+  "attempts_launched": 35,
+  "attempts_by_kind": {
+   "primary": 31,
+   "canary": 4
+  },
+  "useful_attempt_seconds": 19.322,
+  "wasted_attempt_seconds": 3.32,
+  "failures_by_reason": {},
+  "validation_failures_by_layer": {},
+  "speculative_launched": 0,
+  "speculative_wins": 0,
+  "retries_scheduled": 0,
+  "cancelled": 0,
+  "quarantined": {
+   "skim_c0003": "permanent:permanent_input",
+   "skim_c0011": "permanent:permanent_input",
+   "apply_c0003": "upstream_missing:skim",
+   "apply_c0011": "upstream_missing:skim"
+  },
+  "canary": {
+   "canary_ok": 4
+  },
+  "resumes": 0
+ },
+ "gate": {
+  "min_coverage": 1.0,
+  "allow_partial": false,
+  "passed": false
+ },
+ "tasks_committed": 29,
+ "tasks_digest_mismatch": [
+  "apply_c0000",
+  "apply_c0001",
+  "apply_c0002",
+  "apply_c0004",
+  "apply_c0005",
+  "apply_c0006",
+  "apply_c0007",
+  "apply_c0008",
+  "apply_c0009",
+  "apply_c0010",
+  "apply_c0012",
+  "apply_c0013",
+  "apply_c0014",
+  "apply_c0015",
+  "train"
+ ],
+ "equals_baseline": false,
+ "partial_matches_expected": false,
+ "skim_partial_matches_baseline": true,
+ "attempt_files_modified_after_finish": 0,
+ "fault_rows": [
+  {
+   "task": "skim_c0003",
+   "attempt": 1,
+   "kind": "corrupt_input",
+   "corrupts_output": false,
+   "expected_layer": "exit",
+   "outcome": "caught",
+   "layer": "exit",
+   "co_occurring": false
+  },
+  {
+   "task": "skim_c0011",
+   "attempt": 1,
+   "kind": "corrupt_input",
+   "corrupts_output": false,
+   "expected_layer": "exit",
+   "outcome": "caught",
+   "layer": "exit",
+   "co_occurring": false
+  }
+ ],
+ "matrix": {
+  "corrupt_input": {
+   "injected": 2,
+   "expected_layer": "exit",
+   "outcomes": {
+    "caught": 2
+   },
+   "caught_by": {
+    "exit": 2
+   },
+   "co_occurring": 0
+  }
+ },
+ "reverify_failures": 0
+}

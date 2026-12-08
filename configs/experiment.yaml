@@ -1,0 +1,26 @@
+# Profile for fault-rate sweeps. Job duration is emulated with sleep so that
+# makespan reflects orchestration behaviour, not the speed of the host CPU.
+name: experiment
+seed: 1
+data:
+  events_per_chunk: 2500
+  replicas: 1
+  max_chunks: 24
+cost:
+  cpu_iters: 5
+  sleep_s: 1.0
+exec:
+  slots: 8
+  max_attempts: 4
+  backoff_base_s: 0.2
+  backoff_max_s: 1.5
+  attempt_timeout_s: 90
+straggler:
+  min_abs_s: 2.5
+  min_completed: 4
+  singleton_timeout_s: 4.0   # train is a single task; normal runtime is well under 1 s
+canary:
+  fraction: 0.1
+train:
+  n_per_chunk: 600
+  iters: 80

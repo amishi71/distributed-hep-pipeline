@@ -1,0 +1,9 @@
+name: silent_corruption
+seed: 12
+faults:
+  - {kind: drop_events_exit0, p: 0.10, max_attempt: 2, params: {keep_frac: 0.9}}
+  - {kind: nan_fill, p: 0.10, max_attempt: 2}
+  - {kind: truncate_output, p: 0.06, max_attempt: 2}
+  - {kind: flip_bytes, p: 0.06, max_attempt: 2}
+  - {kind: zero_length, p: 0.05, max_attempt: 2}
+  - {kind: sidecar_lies, p: 0.06, max_attempt: 2}

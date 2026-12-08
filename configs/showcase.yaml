@@ -1,0 +1,17 @@
+# Headline run: more, longer chunks. Intended for a real multi-slot machine.
+name: showcase
+seed: 1
+data:
+  events_per_chunk: 5000   # 100k source rows -> 20 chunks per replica
+  replicas: 6              # synthetic scale-up: 120 chunks
+cost:
+  cpu_iters: 400
+  sleep_s: 5.0
+exec:
+  slots: 16
+  max_attempts: 4
+  attempt_timeout_s: 600
+straggler:
+  min_abs_s: 15
+canary:
+  fraction: 0.05

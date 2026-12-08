@@ -1,0 +1,169 @@
+{
+ "label": "adversarial_canary1",
+ "scenario": "adversarial",
+ "rc": 0,
+ "coverage": 1.0,
+ "hist_digest": "sha256:09d85b00d3485534209f9ad1e6c43c208114ba1eb24d48541fc29556872ba150",
+ "run": {
+  "makespan_s": 17.05,
+  "stage_seconds": {
+   "skim": 3.58,
+   "train": 0.319,
+   "apply": 3.204
+  },
+  "attempts_launched": 73,
+  "attempts_by_kind": {
+   "primary": 33,
+   "retry": 2,
+   "canary": 32,
+   "tiebreak": 6
+  },
+  "useful_attempt_seconds": 20.255,
+  "wasted_attempt_seconds": 28.705,
+  "failures_by_reason": {
+   "validation": 2
+  },
+  "validation_failures_by_layer": {
+   "provenance": 2
+  },
+  "speculative_launched": 0,
+  "speculative_wins": 0,
+  "retries_scheduled": 2,
+  "cancelled": 0,
+  "quarantined": {},
+  "canary": {
+   "canary_ok": 26,
+   "canary_mismatch": 6,
+   "canary_replaced": 6
+  },
+  "resumes": 0
+ },
+ "gate": {
+  "min_coverage": 1.0,
+  "allow_partial": false,
+  "passed": true
+ },
+ "tasks_committed": 33,
+ "tasks_digest_mismatch": [],
+ "equals_baseline": true,
+ "partial_matches_expected": true,
+ "skim_partial_matches_baseline": true,
+ "attempt_files_modified_after_finish": 0,
+ "fault_rows": [
+  {
+   "task": "apply_c0001",
+   "attempt": 1,
+   "kind": "value_drift",
+   "corrupts_output": true,
+   "expected_layer": null,
+   "outcome": "caught",
+   "layer": "canary",
+   "co_occurring": false
+  },
+  {
+   "task": "apply_c0013",
+   "attempt": 1,
+   "kind": "value_drift",
+   "corrupts_output": true,
+   "expected_layer": null,
+   "outcome": "caught",
+   "layer": "canary",
+   "co_occurring": false
+  },
+  {
+   "task": "skim_c0001",
+   "attempt": 1,
+   "kind": "value_drift",
+   "corrupts_output": true,
+   "expected_layer": null,
+   "outcome": "caught",
+   "layer": "canary",
+   "co_occurring": false
+  },
+  {
+   "task": "skim_c0003",
+   "attempt": 1,
+   "kind": "value_drift",
+   "corrupts_output": true,
+   "expected_layer": null,
+   "outcome": "caught",
+   "layer": "canary",
+   "co_occurring": false
+  },
+  {
+   "task": "skim_c0005",
+   "attempt": 1,
+   "kind": "value_drift",
+   "corrupts_output": true,
+   "expected_layer": null,
+   "outcome": "caught",
+   "layer": "provenance",
+   "co_occurring": true
+  },
+  {
+   "task": "skim_c0005",
+   "attempt": 1,
+   "kind": "swap_keys",
+   "corrupts_output": true,
+   "expected_layer": "provenance",
+   "outcome": "caught",
+   "layer": "provenance",
+   "co_occurring": true
+  },
+  {
+   "task": "skim_c0007",
+   "attempt": 1,
+   "kind": "value_drift",
+   "corrupts_output": true,
+   "expected_layer": null,
+   "outcome": "caught",
+   "layer": "canary",
+   "co_occurring": false
+  },
+  {
+   "task": "skim_c0008",
+   "attempt": 1,
+   "kind": "swap_keys",
+   "corrupts_output": true,
+   "expected_layer": "provenance",
+   "outcome": "caught",
+   "layer": "provenance",
+   "co_occurring": false
+  },
+  {
+   "task": "skim_c0011",
+   "attempt": 1,
+   "kind": "value_drift",
+   "corrupts_output": true,
+   "expected_layer": null,
+   "outcome": "caught",
+   "layer": "canary",
+   "co_occurring": false
+  }
+ ],
+ "matrix": {
+  "value_drift": {
+   "injected": 7,
+   "expected_layer": null,
+   "outcomes": {
+    "caught": 6
+   },
+   "caught_by": {
+    "canary": 6
+   },
+   "co_occurring": 1
+  },
+  "swap_keys": {
+   "injected": 2,
+   "expected_layer": "provenance",
+   "outcomes": {
+    "caught": 1
+   },
+   "caught_by": {
+    "provenance": 1
+   },
+   "co_occurring": 1
+  }
+ },
+ "reverify_failures": 0
+}
