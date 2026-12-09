@@ -1,8 +1,11 @@
 """HTCondor adapter (condor_submit / condor_q / condor_history / condor_rm).
 
 STATUS: unit-tested against a fake command runner; NOT run against a real
-HTCondor pool. JobStatus codes and ClassAd attribute names are from memory of
-the HTCondor manual and must be verified (docs/verification.md). Assumes a
+HTCondor pool. JobStatus codes, ExitCode/ExitSignal and the condor_history
+flags were checked against the official docs; `condor_q -json -attributes`,
+`-attributes` together with `-json`, the submit-file quoting and the
+"submitted to cluster N." output line were not. Run scripts/condor_probe.py
+against a real pool (docs/htcondor-smoke-test.md). Assumes a
 shared filesystem (should_transfer_files = NO), which real grid sites do not
 offer; see docs/limitations.
 """

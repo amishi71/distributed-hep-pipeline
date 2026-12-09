@@ -199,6 +199,22 @@ class TestDagMode(unittest.TestCase):
         cfg2, wd2, man2, dag2 = self.build(s, **{"coverage.allow_partial": True})
         self.assertEqual(set(mockdag.run(dag2)["status"].values()), {"done"})
 
+    def test_postscript_accepts_the_negative_return_values_dagman_uses_for_signals(self):
+        """DAGMan reports a job killed by signal N as $RETURN = -N (and -1001/-1002 for submit failure /
+        external removal). The POST script must parse those and treat them as retryable crashes."""
+        from dhp import cli
+        from dhp.state import StateLog
+        cfg, wd, man, dag = self.build()
+        for code in ("-9", "-1001", "-1002"):
+            rc = cli.main(["postscript", "--workdir", str(wd.root), "--task", "skim_c0000",
+                           "--job-exit", code, "--retry", "0", "--max-retries", "3"])
+            self.assertEqual(rc, 1, code)                                    # non-zero => DAGMan retries
+        rc = cli.main(["postscript", "--workdir", str(wd.root), "--task", "skim_c0000",
+                       "--job-exit", "-9", "--retry", "3", "--max-retries", "3"])
+        self.assertEqual(rc, 0)                                              # exhausted => quarantine, DAG continues
+        q = [e for e in StateLog(wd).read() if e["type"] == "quarantined"]
+        self.assertEqual(q[-1]["reason"], "retries_exhausted:signal")
+
     def test_dag_retries_exhausted_quarantines_instead_of_failing_dag(self):
         s = Scenario("t", 1, [FaultSpec("exit_transient", chunks=["skim_c0001"])])   # fails every attempt
         cfg, wd, man, dag = self.build(s)

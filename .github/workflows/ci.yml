@@ -1,4 +1,4 @@
-# Not yet run on GitHub. Developed and tested on Python 3.12 only.
+# Not yet run on GitHub. Developed on Python 3.12 (Linux); the suite also passed locally on 3.14 / macOS arm64.
 name: ci
 on: [push, pull_request]
 jobs:
@@ -6,7 +6,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        python: ["3.10", "3.11", "3.12"]
+        python: ["3.10", "3.11", "3.12", "3.13", "3.14"]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

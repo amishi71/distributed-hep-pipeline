@@ -7,6 +7,7 @@ name = "distributed-hep-pipeline"
 version = "0.1.0"
 description = "Fault-tolerant batch analysis pipeline with fault injection (local / Slurm / HTCondor adapters)"
 requires-python = ">=3.10"
+license = {text = "MIT"}
 dependencies = ["numpy", "pyyaml"]
 
 [project.optional-dependencies]

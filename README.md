@@ -15,7 +15,7 @@ including the failures that exit 0.
 ```bash
 pip install numpy pyyaml matplotlib        # matplotlib only for plots; tested on Python 3.12
 python -m dhp demo                         # 8 chunks, a mixed fault scenario, prints a summary
-python -m unittest discover -s tests -t .  # 64 tests, ~2 min (1 skipped without uproot)
+python -m unittest discover -s tests -t .  # 68 tests, ~2 min (1 skipped without uproot)
 ```
 
 Full run on the CI profile (16 chunks) with faults injected:
@@ -105,6 +105,8 @@ workload (every speculative launch corresponded to a real straggler).
 
 - Synthetic data; replicas for scale-up are identical events. Real record-700 CSV header **unverified**.
 - Slurm / HTCondor / DAGMan code never ran against the real thing; DAG mode was run only through a mock DAGMan I wrote.
+  The DAG directives and macros were checked against the official docs (see docs/verification.md); the plan for running on a
+  real pool is docs/htcondor-smoke-test.md.
 - ROOT (uproot) and TMVA adapters are **unexecuted scaffolds**; the default classifier is a numpy logistic regression whose
   scores saturate for ~25 % of events. TMVA is not part of the tested pipeline.
 - Largest run: 24 chunks. The 120-chunk `showcase` profile has never been run.
@@ -125,10 +127,11 @@ dhp/                 package
   data/              synthetic generator, CSV ingest
   chaos.py experiments.py plots.py
 configs/             ci / experiment / showcase profiles
-tests/               64 tests (unittest; also runnable by pytest)
+tests/               68 tests (unittest; also runnable by pytest)
 results/             chaos result JSONs, experiment rows (JSONL), plots
 docs/                architecture, failure model, DAGMan comparison, dataset, verification, limitations, detection matrix
-scripts/build_matrix.py
+scripts/build_matrix.py  scripts/condor_probe.py (probe a real HTCondor pool)
+LICENSE (MIT)
 ```
 
 ## Common commands

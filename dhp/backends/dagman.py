@@ -7,8 +7,9 @@ the polling engine); see docs/dagman-vs-us.md.
 
 STATUS: generation is unit-tested and the DAG is executed by a *mock* DAGMan
 (dhp.backends.mockdag) that implements the semantics I believe DAGMan has. It
-has not been run through real condor_submit_dag. Directives/macros to verify
-are listed in docs/verification.md.
+has not been run through real condor_submit_dag. The directives and macros used
+were checked against the official docs; what remains unverified is listed in
+docs/verification.md.
 """
 from __future__ import annotations
 

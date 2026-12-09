@@ -3,7 +3,7 @@
 No images are provided, on purpose: I had no container runtime in the build environment and will not ship Dockerfiles
 for HTCondor/Slurm that have never been built or run.
 
-What is known to work: the pure-Python parts (local backend, all 64 tests) need only `python>=3.10`, `numpy`, `pyyaml`
+What is known to work: the pure-Python parts (local backend, all 68 tests) need only `python>=3.10`, `numpy`, `pyyaml`
 (`matplotlib` for plots). A `python:3.12-slim` image with `pip install numpy pyyaml matplotlib` is sufficient for
 `make test`, `make demo` and `make chaos` (not built or tested here).
 
