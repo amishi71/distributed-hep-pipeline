@@ -1,5 +1,7 @@
 # distributed-hep-pipeline
 
+![ci](https://github.com/amishi71/distributed-hep-pipeline/actions/workflows/ci.yml/badge.svg)
+
 A fault-tolerant batch analysis pipeline for dimuon events: skim → train classifier → apply → merge → report, run as many
 independent jobs through a local, Slurm or HTCondor backend. **The point of the project is what happens when jobs fail**,
 including the failures that exit 0.
